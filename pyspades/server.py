@@ -88,11 +88,8 @@ class ServerProtocol(BaseProtocol):
     master_hosts: List[MasterHostDict]
 
     def __init__(self, *arg, **kw):
-        # +2 to allow server->master and master->server connection since enet
-        # allocates peers for both clients and hosts. this is done at
-        # enet-level, not application-level, so even for masterless-servers,
-        # this should not allow additional players.
-        self.max_connections = self.max_players + 2 * len(self.master_hosts)
+        # +1 to allow masterserver connection AND disconnect events when full
+        self.max_connections = self.max_players + 1 + len(self.master_hosts)
         BaseProtocol.__init__(self, *arg, **kw)
         self.entities = []
         self.players = {}
