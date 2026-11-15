@@ -172,7 +172,7 @@ tips_option = config.option('tips')
 network_interface = config.option('network_interface', default='')
 scripts_option = config.option(
     'scripts', default=[], validate=extensions.check_scripts)
-cmd_antispam_enable = config.option("enable_command_ratelimit", True)
+cmd_antispam_enable = config.option("enable_command_ratelimit", False)
 cmd_command_limit_size = config.option("command_ratelimit_amount", 4)
 cmd_command_limit_time = config.option(
     "command_ratelimit_period", "5s", cast=cast_duration)
