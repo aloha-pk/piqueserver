@@ -106,7 +106,7 @@ def load_server_packet(data):
 def load_client_packet(data):
     return load_contained_packet(data, _client_loaders)
 
-cdef inline Loader load_contained_packet(ByteReader data, dict table):
+cdef inline load_contained_packet(ByteReader data, dict table):
     type_ = data.readByte(True)
     return table[type_](data)
 
