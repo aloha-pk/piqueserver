@@ -89,7 +89,7 @@ class VoteMap:
         mv = cvlist[0]
         for n in list(counts.keys()):
             if counts[n]['count'] > mv['count']:
-                mv = n
+                mv = counts[n]
         mv['count'] = thresh - mv['count']
         return mv
 
