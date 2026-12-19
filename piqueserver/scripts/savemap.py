@@ -68,12 +68,18 @@ def apply_script(protocol, connection, config):
             if savemap_config.option('always_save_map', False).get():
                 if self.map is not None:
                     self.save_map()
+
             if savemap_config.option('load_saved_map', False).get():
                 if os.path.isfile(get_path(rot_info.name)):
                     log.info("Saved version of '{name}' found",
                              name=rot_info.name)
                     rot_info.name += '.saved'
+
             await protocol.set_map_name(self, rot_info)
+
+            # lazy-ass fix for rotation getting screwed with .saved
+            if savemap_config.option('load_saved_map', False).get():
+                    rot_info.name = rot_info.name[:-6]
 
         def save_map(self, custom_name=None):
             if custom_name:
